@@ -41,8 +41,9 @@ https://jeanne-0410.github.io/stockmemo-site/
 
 ## 未解決
 
-- **`stockmemo.support@gmail.com` はまだ存在しない。**
-  3ページすべてに書いてあるので、**受信できるアドレスを用意しないと嘘になる。**
+- サポートアドレスは **kakewari と共用**(`Kakewari.support@gmail.com`)。
+  新しいアドレスを作る手間を避けるため、2アプリで1つの受信箱を使う。
+  アドレスに `Kakewari` が入るが、実際に受信できることを優先した。
 - `app-ads.txt` は AdMob がドメイン直下(`https://<domain>/app-ads.txt`)を
   取りに来る。GitHub Pages のプロジェクトサイトはサブパスになるため、
   このままでは AdMob から見つけられない可能性がある。要確認。
