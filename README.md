@@ -5,18 +5,16 @@ iOS アプリ **ストックメモ** の公開サイト。App Store Connect の�
 
 kakewari の `kakeibo-site` と同じ構成。
 
-## 公開先(予定)
+## 公開先
 
 ```text
 https://jeanne-0410.github.io/stockmemo-site/
 ```
 
-**まだ GitHub リポジトリを作っていない。** 公開するには:
+**公開済み(2026-08-29)。** `Jeanne-0410/stockmemo-site`(public)/ Pages は
+`main` の `/ (root)`。index / privacy / terms / assets すべて 200 を実測。
 
-1. GitHub で `stockmemo-site` リポジトリを作る(public)
-2. `git remote add origin https://github.com/Jeanne-0410/stockmemo-site.git`
-3. `git push -u origin main`
-4. リポジトリの Settings → Pages → Source を `main` / `/ (root)` にする
+更新するときは `main` に push するだけ。数十秒で反映される。
 
 ## 構成
 
@@ -44,6 +42,9 @@ https://jeanne-0410.github.io/stockmemo-site/
 - サポートアドレスは **kakewari と共用**(`Kakewari.support@gmail.com`)。
   新しいアドレスを作る手間を避けるため、2アプリで1つの受信箱を使う。
   アドレスに `Kakewari` が入るが、実際に受信できることを優先した。
-- `app-ads.txt` は AdMob がドメイン直下(`https://<domain>/app-ads.txt`)を
-  取りに来る。GitHub Pages のプロジェクトサイトはサブパスになるため、
-  このままでは AdMob から見つけられない可能性がある。要確認。
+- ~~`app-ads.txt` がサブパスになる問題~~ **解決。確認済み(2026-08-29)。**
+  ルートサイト `Jeanne-0410.github.io` に既に `app-ads.txt` があり、
+  **パブリッシャーID が StockMemo と同じ** `pub-8202741680195938`。
+  同一 AdMob アカウントなので 1 本で両アプリを賄える。
+  `https://jeanne-0410.github.io/app-ads.txt` が 200 を返すことを実測。
+  **このリポジトリ直下の `app-ads.txt` は実際には参照されない**(残しておいても害はない)。
