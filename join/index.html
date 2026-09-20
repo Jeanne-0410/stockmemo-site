@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>ストックメモ — 家族のリストに参加</title>
+  <meta name="description" content="届いた参加コードで、家族の買い物リストに参加できます。">
+  <meta name="theme-color" content="#0070CC">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ストックメモ">
+  <meta property="og:title" content="ストックメモ — 家族のリストに参加">
+  <meta property="og:description" content="届いた参加コードで、家族の買い物リストに参加できます。">
+  <meta property="og:image" content="https://jeanne-0410.github.io/stockmemo-site/assets/app-icon.png">
+  <meta property="og:url" content="https://jeanne-0410.github.io/stockmemo-site/join/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" href="../assets/app-icon.png">
+  <link rel="apple-touch-icon" href="../assets/app-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0070CC;
+      --primary-dark: #005AA3;
+      --accent: #6E62B0;
+      --text: #1f2937;
+      --text-mid: #4b5563;
+      --text-sub: #6b7280;
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 620px; margin: 0 auto; padding: 24px 16px 72px; }
+    header.site { background: var(--primary); color: #fff; padding: 14px 0; }
+    header.site .container {
+      max-width: 760px; padding: 0 16px; display: flex; align-items: center; gap: 12px;
+    }
+    header.site img { width: 32px; height: 32px; border-radius: 8px; }
+    header.site .name { font-weight: 700; font-size: 17px; white-space: nowrap; }
+    header.site nav { margin-left: auto; display: flex; gap: 16px; }
+    header.site nav a { color: #fff; text-decoration: none; font-size: 14px; opacity: .92; }
+    header.site nav a:hover { text-decoration: underline; }
+    @media (max-width: 400px) {
+      header.site .container { gap: 8px; }
+      header.site nav { gap: 10px; }
+      header.site nav a { font-size: 12px; }
+    }
+    h1 { font-size: 26px; margin: 16px 0 6px; line-height: 1.4; }
+    h2 { font-size: 18px; margin: 36px 0 10px; padding-top: 14px; border-top: 1px solid var(--border); }
+    h3 { font-size: 15px; margin: 0 0 8px; color: var(--accent); }
+    p, li { color: var(--text-mid); }
+    strong { color: var(--text); }
+    a { color: var(--primary); }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px 16px; margin: 16px 0;
+    }
+    .hero { text-align: center; padding: 20px 0 4px; }
+    .hero img { width: 76px; height: 76px; border-radius: 18px; }
+    .hero p { font-size: 16px; margin: 6px 0 0; }
+
+    /* 参加コード */
+    .code-card { text-align: center; padding: 20px 12px; }
+    .code-label { font-size: 13px; color: var(--text-sub); margin: 0; letter-spacing: .04em; }
+    .code-value {
+      font-size: clamp(34px, 13vw, 46px);
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: .06em;
+      font-variant-numeric: tabular-nums;
+      margin: 4px 0 14px;
+      line-height: 1.2;
+      word-break: keep-all;
+    }
+    .no-code { text-align: center; }
+
+    /* ボタン */
+    .actions { display: flex; flex-direction: column; gap: 10px; margin: 18px 0 8px; }
+    .btn {
+      display: block; width: 100%;
+      font-family: inherit; font-size: 17px; font-weight: 700; line-height: 1.4;
+      text-align: center; text-decoration: none;
+      padding: 14px 16px; border-radius: 12px; border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: var(--card); color: var(--primary); border-color: var(--primary); }
+    .btn-secondary:hover { background: #eef5fc; }
+    .btn-copy {
+      display: inline-block; width: auto;
+      font-size: 15px; padding: 9px 20px;
+      background: var(--card); color: var(--primary); border-color: var(--border);
+    }
+    .btn-copy:hover { background: #eef5fc; }
+    .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .note { font-size: 14px; color: var(--text-sub); margin: 8px 0 0; }
+
+    /* 手順 */
+    .steps { margin: 0; padding-left: 1.3em; }
+    .steps li { margin: 6px 0; }
+    .path {
+      display: inline-block; background: #eef2f7; border-radius: 6px;
+      padding: 1px 7px; font-size: 14px; color: var(--text); white-space: nowrap;
+    }
+    .expiry { font-size: 14px; color: var(--text-sub); margin-top: 18px; }
+    footer { color: var(--text-sub); font-size: 14px; padding-top: 24px; border-top: 1px solid var(--border); margin-top: 36px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="container">
+      <img src="../assets/app-icon.png" alt="">
+      <span class="name">ストックメモ</span>
+      <nav><a href="../privacy.html">プライバシーポリシー</a>
+        <a href="../terms.html">利用規約</a></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <img src="../assets/app-icon.png" alt="ストックメモのアイコン">
+      <h1>家族のリストに参加</h1>
+      <p>届いた参加コードで、家族の買い物リストに参加できます。</p>
+    </div>
+
+    <!-- コードは JavaScript で URL の「#」以降から読み取って表示します。 -->
+    <div class="card code-card" id="code-card" hidden>
+      <p class="code-label">参加コード</p>
+      <p class="code-value" id="code-value"><span id="code-text"></span><span class="sr-only" id="code-reading"></span></p>
+      <button type="button" class="btn btn-copy" id="copy-button">コードをコピー</button>
+      <p class="sr-only" role="status" aria-live="polite" id="copy-status"></p>
+    </div>
+
+    <p class="no-code" id="no-code">参加コードは、家族が送ったメッセージに書かれています。</p>
+
+    <div class="actions">
+      <a class="btn btn-primary" id="open-app" href="stockmemo://join">アプリで開く</a>
+      <a class="btn btn-secondary" href="https://apps.apple.com/jp/app/id6787701274">App Store で入手</a>
+    </div>
+    <p class="note">開かない場合は App Store でアプリを最新版に更新してください。</p>
+
+    <h2>コードを手で入れて参加する</h2>
+
+    <div class="card">
+      <h3>はじめてアプリを使うとき</h3>
+      <ol class="steps">
+        <li>ようこそ画面の<span class="path">招待コードで家族のリストに参加</span>を押す</li>
+        <li>6桁を入れて<span class="path">参加する</span>を押す</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>すでにアプリを使っているとき</h3>
+      <ol class="steps">
+        <li><span class="path">設定</span> → <span class="path">iCloud共有</span> →
+          <span class="path">参加コードで参加</span> を開く</li>
+        <li>6桁を入れて<span class="path">参加する</span>を押す</li>
+      </ol>
+    </div>
+
+    <p class="expiry">コードは発行から24時間有効です。</p>
+
+    <footer>© ストックメモ 開発チーム</footer>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var APP_URL = 'stockmemo://join';
+    var codeCard = document.getElementById('code-card');
+    var codeText = document.getElementById('code-text');
+    var codeReading = document.getElementById('code-reading');
+    var noCode = document.getElementById('no-code');
+    var openApp = document.getElementById('open-app');
+    var copyButton = document.getElementById('copy-button');
+    var copyStatus = document.getElementById('copy-status');
+    var currentCode = '';
+    var copyTimer = null;
+
+    // 全角数字を半角にして、数字以外を捨てる。
+    function digitsOnly(raw) {
+      return String(raw == null ? '' : raw)
+        .replace(/[０-９]/g, function (c) {
+          return String.fromCharCode(c.charCodeAt(0) - 0xFEE0);
+        })
+        .replace(/[^0-9]/g, '');
+    }
+
+    // URL の「#」以降からちょうど6桁のときだけ受け取る。コードはどこにも送らない。
+    function codeFromHash() {
+      var raw = (window.location.hash || '').slice(1);
+      try { raw = decodeURIComponent(raw); } catch (e) { /* そのまま使う */ }
+      var digits = digitsOnly(raw);
+      return digits.length === 6 ? digits : '';
+    }
+
+    function resetCopyLabel() {
+      if (copyTimer) { clearTimeout(copyTimer); copyTimer = null; }
+      copyButton.textContent = 'コードをコピー';
+      copyStatus.textContent = '';
+    }
+
+    function apply(code) {
+      currentCode = code;
+      resetCopyLabel();
+      if (code) {
+        codeText.textContent = code.slice(0, 3) + ' ' + code.slice(3);
+        codeReading.textContent = '参加コード ' + code.split('').join(' ');
+        openApp.href = APP_URL + '?code=' + code;
+        codeCard.hidden = false;
+        noCode.hidden = true;
+      } else {
+        codeText.textContent = '';
+        codeReading.textContent = '';
+        openApp.href = APP_URL;
+        codeCard.hidden = true;
+        noCode.hidden = false;
+      }
+    }
+
+    function copyViaTextarea(text) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', 'readonly');
+      area.style.position = 'fixed';
+      area.style.top = '0';
+      area.style.left = '0';
+      area.style.width = '1px';
+      area.style.height = '1px';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      var ok = false;
+      try {
+        area.focus();
+        area.select();
+        if (area.setSelectionRange) { area.setSelectionRange(0, text.length); }
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(area);
+      return ok;
+    }
+
+    function showCopied() {
+      copyButton.textContent = 'コピーしました';
+      copyStatus.textContent = 'コードをコピーしました';
+      if (copyTimer) { clearTimeout(copyTimer); }
+      copyTimer = setTimeout(resetCopyLabel, 2000);
+    }
+
+    copyButton.addEventListener('click', function () {
+      if (!currentCode) { return; }
+      var text = currentCode;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopied, function () {
+          if (copyViaTextarea(text)) { showCopied(); }
+        });
+      } else if (copyViaTextarea(text)) {
+        showCopied();
+      }
+    });
+
+    window.addEventListener('hashchange', function () { apply(codeFromHash()); });
+
+    apply(codeFromHash());
+  })();
+  </script>
+</body>
+</html>
