@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>ストックメモ — 家族のリストに参加</title>
-  <meta name="description" content="届いた参加コードで、家族の買い物リストに参加できます。">
+  <title>ストックメモ — グループに参加</title>
+  <meta name="description" content="届いた招待コードで、相手の買い物リストに参加できます。">
   <meta name="theme-color" content="#0070CC">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ストックメモ">
-  <meta property="og:title" content="ストックメモ — 家族のリストに参加">
-  <meta property="og:description" content="届いた参加コードで、家族の買い物リストに参加できます。">
+  <meta property="og:title" content="ストックメモ — グループに参加">
+  <meta property="og:description" content="届いた招待コードで、相手の買い物リストに参加できます。">
   <meta property="og:image" content="https://jeanne-0410.github.io/stockmemo-site/assets/app-icon.png">
   <meta property="og:url" content="https://jeanne-0410.github.io/stockmemo-site/join/">
   <meta name="twitter:card" content="summary">
@@ -70,7 +70,7 @@
     .hero img { width: 76px; height: 76px; border-radius: 18px; }
     .hero p { font-size: 16px; margin: 6px 0 0; }
 
-    /* 参加コード */
+    /* 招待コード */
     .code-card { text-align: center; padding: 20px 12px; }
     .code-label { font-size: 13px; color: var(--text-sub); margin: 0; letter-spacing: .04em; }
     .code-value {
@@ -135,19 +135,19 @@
   <main class="container">
     <div class="hero">
       <img src="../assets/app-icon.png" alt="ストックメモのアイコン">
-      <h1>家族のリストに参加</h1>
-      <p>届いた参加コードで、家族の買い物リストに参加できます。</p>
+      <h1>グループに参加</h1>
+      <p>届いた招待コードで、相手の買い物リストに参加できます。</p>
     </div>
 
     <!-- コードは JavaScript で URL の「#」以降から読み取って表示します。 -->
     <div class="card code-card" id="code-card" hidden>
-      <p class="code-label">参加コード</p>
+      <p class="code-label">招待コード</p>
       <p class="code-value" id="code-value"><span id="code-text"></span><span class="sr-only" id="code-reading"></span></p>
       <button type="button" class="btn btn-copy" id="copy-button">コードをコピー</button>
       <p class="sr-only" role="status" aria-live="polite" id="copy-status"></p>
     </div>
 
-    <p class="no-code" id="no-code">参加コードは、家族が送ったメッセージに書かれています。</p>
+    <p class="no-code" id="no-code">招待コードは、相手が送ったメッセージに書かれています。</p>
 
     <div class="actions">
       <a class="btn btn-primary" id="open-app" href="stockmemo://join">アプリで開く</a>
@@ -160,7 +160,7 @@
     <div class="card">
       <h3>はじめてアプリを使うとき</h3>
       <ol class="steps">
-        <li>ようこそ画面の<span class="path">招待コードで家族のリストに参加</span>を押す</li>
+        <li>ようこそ画面の<span class="path">招待コードでグループに参加</span>を押す</li>
         <li>6桁を入れて<span class="path">参加する</span>を押す</li>
       </ol>
     </div>
@@ -168,13 +168,14 @@
     <div class="card">
       <h3>すでにアプリを使っているとき</h3>
       <ol class="steps">
-        <li><span class="path">設定</span> → <span class="path">家族グループ</span> →
+        <li><span class="path">設定</span> → <span class="path">グループ</span> →
           <span class="path">グループに参加する</span> を開く</li>
         <li>6桁を入れて<span class="path">参加する</span>を押す</li>
       </ol>
     </div>
 
     <p class="expiry">コードは発行から5分有効です。切れていたら、送った人に新しいコードを出してもらってください。</p>
+    <p class="note">バージョン 1.1.3 までのアプリでは、「グループ」は「家族グループ」、「招待コード」は「参加コード」と表示されます。</p>
 
     <footer>© ストックメモ 開発チーム</footer>
   </main>
@@ -222,7 +223,7 @@
       resetCopyLabel();
       if (code) {
         codeText.textContent = code.slice(0, 3) + ' ' + code.slice(3);
-        codeReading.textContent = '参加コード ' + code.split('').join(' ');
+        codeReading.textContent = '招待コード ' + code.split('').join(' ');
         openApp.href = APP_URL + '?code=' + code;
         codeCard.hidden = false;
         noCode.hidden = true;
