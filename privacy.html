@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>プライバシーポリシー — ストックメモ</title>
   <meta name="description" content="iOS アプリ ストックメモ のプライバシーポリシー。AdMob・StoreKit・CloudKit の扱いについて。">
-  <meta name="theme-color" content="#0070CC">
+  <meta name="theme-color" content="#F28A1E">
   <link rel="canonical" href="https://jeanne-0410.github.io/stockmemo-site/privacy.html">
   <link rel="icon" type="image/png" href="./assets/app-icon.png">
   <link rel="apple-touch-icon" href="./assets/app-icon.png">
@@ -14,14 +14,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #0070CC;
-      --accent: #6E62B0;
-      --text: #1f2937;
-      --text-mid: #4b5563;
-      --text-sub: #6b7280;
-      --bg: #f7f9fc;
-      --card: #ffffff;
-      --border: #e5e7eb;
+      --orange: #F28A1E;   /* アプリのアイコンのオレンジ */
+      --primary: #A84F00;  /* 文字のリンク。白地で 5.5:1、うすいオレンジ地で 5.0:1 */
+      --accent: #A84F00;
+      --text: #2A1A0C;     /* オレンジの上でも読める濃い字(6.7:1) */
+      --text-mid: #4D3D2F;
+      --text-sub: #6F5B48;
+      --bg: #ffffff;
+      --card: #FFF1E0;     /* うすいオレンジ */
+      --border: #EFE3D6;
     }
     * { box-sizing: border-box; }
     body {
@@ -33,15 +34,27 @@
       -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 760px; margin: 0 auto; padding: 24px 20px 80px; }
-    header.site { background: var(--primary); color: #fff; padding: 14px 0; }
+    header.site { background: var(--orange); color: var(--text); padding: 14px 0; }
     header.site .container {
       padding: 0 20px; display: flex; align-items: center; gap: 12px;
     }
-    header.site img { width: 32px; height: 32px; border-radius: 8px; }
-    header.site .name { font-weight: 700; font-size: 17px; }
+    header.site img { width: 32px; height: 32px; border-radius: 8px; background: #fff; }
+    header.site .name { font-weight: 700; font-size: 17px; white-space: nowrap; }
     header.site nav { margin-left: auto; display: flex; gap: 16px; }
-    header.site nav a { color: #fff; text-decoration: none; font-size: 14px; opacity: .92; }
+    header.site nav a {
+      color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap;
+      padding: 6px 2px; line-height: 1.4;   /* 押せる広さ */
+    }
     header.site nav a:hover { text-decoration: underline; }
+    @media (max-width: 420px) {
+      header.site .container { gap: 8px; }
+      header.site nav { gap: 10px; }
+      header.site nav a { font-size: 12px; }
+    }
+    @media (max-width: 360px) {   /* ごく狭い画面では、リンクを 2 段に折り返す(横にはみ出さない) */
+      header.site nav { flex-wrap: wrap; justify-content: flex-end; gap: 0 10px; }
+      header.site nav a { padding: 2px; }
+    }
     h1 { font-size: 28px; margin: 28px 0 6px; line-height: 1.4; }
     h2 { font-size: 20px; margin: 36px 0 10px; padding-top: 10px; border-top: 1px solid var(--border); }
     h3 { font-size: 16px; margin: 22px 0 6px; color: var(--text-mid); }
@@ -51,7 +64,7 @@
     a { color: var(--primary); }
     ul { padding-left: 1.2em; }
     .card {
-      background: var(--card); border: 1px solid var(--border);
+      background: var(--card);
       border-radius: 12px; padding: 18px 20px; margin: 20px 0;
     }
     .lead { font-size: 17px; }
@@ -71,7 +84,7 @@
 <body>
   <header class="site">
     <div class="container">
-      <img src="./assets/app-icon.png" alt="">
+      <img src="./assets/app-icon.png" alt="" width="32" height="32">
       <span class="name">ストックメモ</span>
       <nav><a href="./index.html">ホーム</a>
         <a href="./terms.html">利用規約</a></nav>

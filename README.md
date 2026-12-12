@@ -21,7 +21,22 @@ https://jeanne-0410.github.io/stockmemo-site/
 - `index.html` — 紹介ページ
 - `privacy.html` — プライバシーポリシー(App Store 申請に必須)
 - `terms.html` — 利用規約
+- `join/index.html` — 招待コードの案内ページ(アプリが送る招待の文に入るリンクの行き先)
+- `assets/app-icon.png` — アプリのアイコン(512×512)
+- `assets/shots/01.webp` 〜 `07.webp` — 画面の絵(App Store のスクリーンショットと同じ絵を、幅 600 に縮めた物)
 - `app-ads.txt` — AdMob の認定販売者。kakewari と同じパブリッシャーID
+
+## 見た目(2026-12-12 に作り替えた)
+
+- 色はアプリと同じ: オレンジ `#F28A1E`・白・うすいオレンジ `#FFF1E0`・濃い字 `#2A1A0C`。
+  オレンジの上の字は濃い字(6.7:1)。白い字はオレンジの上に置かない(2.5:1 で読みにくい)。
+  文字のリンクは `#A84F00`(白地で 5.5:1)。
+- CSS は 4 つのページにそれぞれ書いてある(共通のファイルは無い)。色やヘッダを変えるときは 4 つとも直す。
+- `assets/` の絵は、StockMemo リポジトリの `store/marketing/site/make_site_assets.py` で作る
+  (アイコンは `docs/app-icon/AppIcon-1024.png`、画面の絵は `store/marketing/v5/out/` から)。
+  ストアのスクリーンショットを作り替えたら、この台本を回して、ここで commit と push をする。
+  枚数や見出しが変わったら、`index.html` の `alt` の文と並びも直す。
+- 画面の絵の並びは、狭い画面では横に送り、幅 800px 以上では 4 枚 + 3 枚で全部見せる。
 
 ## アプリ本体との整合
 
